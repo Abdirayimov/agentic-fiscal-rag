@@ -1,0 +1,37 @@
+# --- secrets / configs that must never ship ---
+.env
+*.env
+secrets.yaml
+
+# --- python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# --- generated retrieval index (reproducible: `fiscal-rag index`) ---
+data/index/
+!data/index/.gitkeep
+
+# --- model cache / weights ---
+.cache/
+models/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# --- raw/private data (only synthetic clean-room docs are tracked) ---
+data/raw/
+
+# --- logs / scratch ---
+*.log
+install.log
+.DS_Store

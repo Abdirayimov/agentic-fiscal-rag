@@ -1,0 +1,30 @@
+# Production retrieval config: BGE-M3 backend. Requires the `embed` extra:
+#   pip install -e ".[embed]"
+# Then:  fiscal-rag --config configs/bge_m3.yaml index --embedder bge-m3
+
+ingest:
+  docx_dir: corpus/docx
+  golden_dir: corpus/golden
+  min_parse_accuracy: 0.95
+
+storage:
+  index_dir: data/index
+  embedder: bge-m3
+  dense_dim: 1024
+
+retrieval:
+  over_fetch: 20
+  top_k: 5
+  rrf_k: 60
+  similarity_cutoff: 0.45     # tuned for the short synthetic articles
+  ambiguity_margin: 0.05
+
+agent:
+  max_steps: 6
+  hard_gate_min_confidence: 0.40
+  reward:
+    correct_answer: 10.0
+    wrong_answer: -30.0
+    correct_escalation: 3.0
+    needless_escalation: -2.0
+    step_cost: -0.3

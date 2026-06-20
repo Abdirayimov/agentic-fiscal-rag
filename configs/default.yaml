@@ -1,0 +1,32 @@
+# Default configuration. Every layer reads its slice; validated by Pydantic
+# at load. Override with `fiscal-rag --config <file> ...`.
+
+ingest:
+  docx_dir: corpus/docx
+  golden_dir: corpus/golden
+  min_parse_accuracy: 0.95
+
+storage:
+  index_dir: data/index
+  embedder: hashing        # "hashing" (no deps) or "bge-m3" (production)
+  dense_dim: 1024
+
+retrieval:
+  over_fetch: 20           # top-k before the effective-date post-filter
+  top_k: 5
+  rrf_k: 60
+  similarity_cutoff: 0.45  # cosine floor for a chunk to count as relevant
+  ambiguity_margin: 0.06
+
+agent:
+  max_steps: 6
+  epsilon: 0.3       # initial exploration; annealed to ~0.01 during training
+  alpha: 0.1
+  gamma: 0.95
+  hard_gate_min_confidence: 0.30   # production-only HITL gate, not used in training
+  reward:
+    correct_answer: 10.0
+    wrong_answer: -30.0            # ~3x the escalation reward and far below it
+    correct_escalation: 3.0
+    needless_escalation: -2.0
+    step_cost: -0.3
