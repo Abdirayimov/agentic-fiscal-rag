@@ -1,0 +1,92 @@
+{
+  "248-modda. Qo'shilgan qiymat solig'i to'lovchilari": {
+    "modda": "248",
+    "title": "Qo'shilgan qiymat solig'i to'lovchilari",
+    "bob": "55-bob",
+    "domain": "qqs",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "250-modda. Soliq to'lovchi sifatida majburiy ro'yxatga olish chegarasi": {
+    "modda": "250",
+    "title": "Soliq to'lovchi sifatida majburiy ro'yxatga olish chegarasi",
+    "bob": "55-bob",
+    "domain": "qqs",
+    "version": "v2022",
+    "valid_from": "2022-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "256-modda. Soliq solinadigan aylanma": {
+    "modda": "256",
+    "title": "Soliq solinadigan aylanma",
+    "bob": "56-bob",
+    "domain": "qqs",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "257-modda. Soliq bazasi": {
+    "modda": "257",
+    "title": "Soliq bazasi",
+    "bob": "56-bob",
+    "domain": "qqs",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "258-modda. Qo'shilgan qiymat solig'i stavkasi": {
+    "modda": "258",
+    "title": "Qo'shilgan qiymat solig'i stavkasi",
+    "bob": "56-bob",
+    "domain": "qqs",
+    "version": "v2023",
+    "valid_from": "2023-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "258-modda. Qo'shilgan qiymat solig'i stavkasi (2019-2022 tahriri)": {
+    "modda": "258",
+    "title": "Qo'shilgan qiymat solig'i stavkasi",
+    "bob": "56-bob",
+    "domain": "qqs",
+    "version": "v2019",
+    "valid_from": "2019-10-01",
+    "valid_to": "2022-12-31"
+  },
+  "260-modda. Nol darajali stavka qo'llaniladigan aylanmalar": {
+    "modda": "260",
+    "title": "Nol darajali stavka qo'llaniladigan aylanmalar",
+    "bob": "56-bob",
+    "domain": "qqs",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "263-modda. Qo'shilgan qiymat solig'idan ozod etilgan aylanmalar": {
+    "modda": "263",
+    "title": "Qo'shilgan qiymat solig'idan ozod etilgan aylanmalar",
+    "bob": "57-bob",
+    "domain": "qqs",
+    "version": "v2021",
+    "valid_from": "2021-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "266-modda. Hisobvaraq-faktura": {
+    "modda": "266",
+    "title": "Hisobvaraq-faktura",
+    "bob": "58-bob",
+    "domain": "qqs",
+    "version": "v2021",
+    "valid_from": "2021-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "269-modda. Soliqni hisobga olish (zachyot)": {
+    "modda": "269",
+    "title": "Soliqni hisobga olish (zachyot)",
+    "bob": "58-bob",
+    "domain": "qqs",
+    "version": "v2021",
+    "valid_from": "2021-01-01",
+    "valid_to": "9999-12-31"
+  }
+}

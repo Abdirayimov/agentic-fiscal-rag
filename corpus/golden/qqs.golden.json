@@ -1,0 +1,74 @@
+{
+  "source": "qqs.docx",
+  "n_articles": 10,
+  "articles": [
+    {
+      "heading": "248-modda. Qo'shilgan qiymat solig'i to'lovchilari",
+      "modda": "248",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "250-modda. Soliq to'lovchi sifatida majburiy ro'yxatga olish chegarasi",
+      "modda": "250",
+      "version": "v2022",
+      "table_params": {
+        "royxat_chegarasi_som": 1000000000
+      }
+    },
+    {
+      "heading": "256-modda. Soliq solinadigan aylanma",
+      "modda": "256",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "257-modda. Soliq bazasi",
+      "modda": "257",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "258-modda. Qo'shilgan qiymat solig'i stavkasi",
+      "modda": "258",
+      "version": "v2023",
+      "table_params": {
+        "stavka_foiz": 12.0
+      }
+    },
+    {
+      "heading": "258-modda. Qo'shilgan qiymat solig'i stavkasi (2019-2022 tahriri)",
+      "modda": "258",
+      "version": "v2019",
+      "table_params": {
+        "stavka_foiz": 15.0
+      }
+    },
+    {
+      "heading": "260-modda. Nol darajali stavka qo'llaniladigan aylanmalar",
+      "modda": "260",
+      "version": "v2020",
+      "table_params": {
+        "stavka_foiz": 0.0
+      }
+    },
+    {
+      "heading": "263-modda. Qo'shilgan qiymat solig'idan ozod etilgan aylanmalar",
+      "modda": "263",
+      "version": "v2021",
+      "table_params": {}
+    },
+    {
+      "heading": "266-modda. Hisobvaraq-faktura",
+      "modda": "266",
+      "version": "v2021",
+      "table_params": {}
+    },
+    {
+      "heading": "269-modda. Soliqni hisobga olish (zachyot)",
+      "modda": "269",
+      "version": "v2021",
+      "table_params": {}
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "source": "ish_haqi.docx",
+  "n_articles": 10,
+  "articles": [
+    {
+      "heading": "371-modda. Jismoniy shaxslardan olinadigan daromad solig'i to'lovchilari",
+      "modda": "371",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "373-modda. Soliq solinadigan daromad",
+      "modda": "373",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "381-modda. Daromad solig'i stavkasi",
+      "modda": "381",
+      "version": "v2019",
+      "table_params": {
+        "stavka_foiz": 12.0
+      }
+    },
+    {
+      "heading": "381-modda. Daromad solig'i stavkasi (2018 tahriri)",
+      "modda": "381",
+      "version": "v2018",
+      "table_params": {
+        "stavka_foiz": 22.5
+      }
+    },
+    {
+      "heading": "387-modda. Daromad solig'i bo'yicha imtiyozlar",
+      "modda": "387",
+      "version": "v2021",
+      "table_params": {}
+    },
+    {
+      "heading": "389-modda. Soliq agentlari tomonidan soliqni ushlab qolish",
+      "modda": "389",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "390-modda. Soliqni byudjetga to'lash muddatlari",
+      "modda": "390",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "403-modda. Ijtimoiy soliq to'lovchilari",
+      "modda": "403",
+      "version": "v2020",
+      "table_params": {}
+    },
+    {
+      "heading": "405-modda. Ijtimoiy soliq stavkasi",
+      "modda": "405",
+      "version": "v2023",
+      "table_params": {
+        "stavka_foiz": 12.0
+      }
+    },
+    {
+      "heading": "408-modda. Majburiy individual jamg'arib boriladigan badallar",
+      "modda": "408",
+      "version": "v2022",
+      "table_params": {
+        "badal_foiz": 0.1
+      }
+    }
+  ]
+}

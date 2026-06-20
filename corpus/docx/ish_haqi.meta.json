@@ -1,0 +1,92 @@
+{
+  "371-modda. Jismoniy shaxslardan olinadigan daromad solig'i to'lovchilari": {
+    "modda": "371",
+    "title": "Jismoniy shaxslardan olinadigan daromad solig'i to'lovchilari",
+    "bob": "70-bob",
+    "domain": "ish_haqi",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "373-modda. Soliq solinadigan daromad": {
+    "modda": "373",
+    "title": "Soliq solinadigan daromad",
+    "bob": "70-bob",
+    "domain": "ish_haqi",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "381-modda. Daromad solig'i stavkasi": {
+    "modda": "381",
+    "title": "Daromad solig'i stavkasi",
+    "bob": "71-bob",
+    "domain": "ish_haqi",
+    "version": "v2019",
+    "valid_from": "2019-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "381-modda. Daromad solig'i stavkasi (2018 tahriri)": {
+    "modda": "381",
+    "title": "Daromad solig'i stavkasi",
+    "bob": "71-bob",
+    "domain": "ish_haqi",
+    "version": "v2018",
+    "valid_from": "2018-01-01",
+    "valid_to": "2018-12-31"
+  },
+  "387-modda. Daromad solig'i bo'yicha imtiyozlar": {
+    "modda": "387",
+    "title": "Daromad solig'i bo'yicha imtiyozlar",
+    "bob": "71-bob",
+    "domain": "ish_haqi",
+    "version": "v2021",
+    "valid_from": "2021-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "389-modda. Soliq agentlari tomonidan soliqni ushlab qolish": {
+    "modda": "389",
+    "title": "Soliq agentlari tomonidan soliqni ushlab qolish",
+    "bob": "71-bob",
+    "domain": "ish_haqi",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "390-modda. Soliqni byudjetga to'lash muddatlari": {
+    "modda": "390",
+    "title": "Soliqni byudjetga to'lash muddatlari",
+    "bob": "71-bob",
+    "domain": "ish_haqi",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "403-modda. Ijtimoiy soliq to'lovchilari": {
+    "modda": "403",
+    "title": "Ijtimoiy soliq to'lovchilari",
+    "bob": "72-bob",
+    "domain": "ish_haqi",
+    "version": "v2020",
+    "valid_from": "2020-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "405-modda. Ijtimoiy soliq stavkasi": {
+    "modda": "405",
+    "title": "Ijtimoiy soliq stavkasi",
+    "bob": "72-bob",
+    "domain": "ish_haqi",
+    "version": "v2023",
+    "valid_from": "2023-01-01",
+    "valid_to": "9999-12-31"
+  },
+  "408-modda. Majburiy individual jamg'arib boriladigan badallar": {
+    "modda": "408",
+    "title": "Majburiy individual jamg'arib boriladigan badallar",
+    "bob": "72-bob",
+    "domain": "ish_haqi",
+    "version": "v2022",
+    "valid_from": "2022-01-01",
+    "valid_to": "9999-12-31"
+  }
+}
