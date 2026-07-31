@@ -16,9 +16,9 @@ def _agent(index, **agent_kwargs):
 
 def test_answer_returns_trace(index):
     trace = _agent(index).answer("QQS stavkasi necha foiz", as_of=date(2024, 1, 1))
-    assert trace.steps[0] == "RETRIEVE"      # always grounds before deciding
+    assert trace.steps[0] == "RETRIEVE"  # always grounds before deciding
     assert trace.answer
-    assert trace.retrieved                   # evidence captured for the audit
+    assert trace.retrieved  # evidence captured for the audit
 
 
 def test_hard_gate_forces_escalation(index):

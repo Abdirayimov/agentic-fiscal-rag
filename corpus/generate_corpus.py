@@ -66,76 +66,145 @@ class Article:
 # --------------------------------------------------------------------------- #
 QQS: list[Article] = [
     Article(
-        "248", "Qo'shilgan qiymat solig'i to'lovchilari", "55-bob", "qqs",
-        "v2020", "2020-01-01", OPEN_ENDED,
-        ["Qo'shilgan qiymat solig'i to'lovchilari deb tovarlarni (xizmatlarni) "
-         "realizatsiya qilish bo'yicha aylanmani amalga oshiruvchi yuridik "
-         "shaxslar va yakka tartibdagi tadbirkorlar e'tirof etiladi.",
-         "Soliq to'lovchi sifatida ro'yxatga olish ushbu bobda belgilangan "
-         "tartibda amalga oshiriladi."],
+        "248",
+        "Qo'shilgan qiymat solig'i to'lovchilari",
+        "55-bob",
+        "qqs",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Qo'shilgan qiymat solig'i to'lovchilari deb tovarlarni (xizmatlarni) "
+            "realizatsiya qilish bo'yicha aylanmani amalga oshiruvchi yuridik "
+            "shaxslar va yakka tartibdagi tadbirkorlar e'tirof etiladi.",
+            "Soliq to'lovchi sifatida ro'yxatga olish ushbu bobda belgilangan "
+            "tartibda amalga oshiriladi.",
+        ],
     ),
     Article(
-        "250", "Soliq to'lovchi sifatida majburiy ro'yxatga olish chegarasi",
-        "55-bob", "qqs", "v2022", "2022-01-01", OPEN_ENDED,
-        ["Soliq solinadigan aylanma miqdori bir moliyaviy yil davomida quyidagi "
-         "chegaradan oshib ketgan taqdirda, soliq to'lovchi majburiy ravishda "
-         "ro'yxatga olinadi."],
+        "250",
+        "Soliq to'lovchi sifatida majburiy ro'yxatga olish chegarasi",
+        "55-bob",
+        "qqs",
+        "v2022",
+        "2022-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq solinadigan aylanma miqdori bir moliyaviy yil davomida quyidagi "
+            "chegaradan oshib ketgan taqdirda, soliq to'lovchi majburiy ravishda "
+            "ro'yxatga olinadi."
+        ],
         table=[("royxat_chegarasi_som", 1_000_000_000, "majburiy ro'yxat chegarasi, so'm")],
     ),
     Article(
-        "256", "Soliq solinadigan aylanma", "56-bob", "qqs",
-        "v2020", "2020-01-01", OPEN_ENDED,
-        ["Soliq solinadigan aylanma tovarlarni (xizmatlarni) realizatsiya qilish "
-         "bo'yicha aylanmani hamda soliq to'lovchi tomonidan amalga oshirilgan "
-         "boshqa aylanmalarni o'z ichiga oladi."],
+        "256",
+        "Soliq solinadigan aylanma",
+        "56-bob",
+        "qqs",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq solinadigan aylanma tovarlarni (xizmatlarni) realizatsiya qilish "
+            "bo'yicha aylanmani hamda soliq to'lovchi tomonidan amalga oshirilgan "
+            "boshqa aylanmalarni o'z ichiga oladi."
+        ],
     ),
     Article(
-        "257", "Soliq bazasi", "56-bob", "qqs",
-        "v2020", "2020-01-01", OPEN_ENDED,
-        ["Soliq bazasi realizatsiya qilinayotgan tovarlar (xizmatlar) qiymati "
-         "asosida, ushbu soliqni hisobga olmagan holda aniqlanadi.",
-         "Soliq bazasiga aksiz solig'i summasi (aksiz osti tovarlari bo'yicha) "
-         "kiritiladi."],
+        "257",
+        "Soliq bazasi",
+        "56-bob",
+        "qqs",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq bazasi realizatsiya qilinayotgan tovarlar (xizmatlar) qiymati "
+            "asosida, ushbu soliqni hisobga olmagan holda aniqlanadi.",
+            "Soliq bazasiga aksiz solig'i summasi (aksiz osti tovarlari bo'yicha) kiritiladi.",
+        ],
     ),
     Article(
-        "258", "Qo'shilgan qiymat solig'i stavkasi", "56-bob", "qqs",
-        "v2023", "2023-01-01", OPEN_ENDED,
-        ["Qo'shilgan qiymat solig'i stavkasi soliq bazasiga nisbatan quyidagi "
-         "miqdorda belgilanadi."],
+        "258",
+        "Qo'shilgan qiymat solig'i stavkasi",
+        "56-bob",
+        "qqs",
+        "v2023",
+        "2023-01-01",
+        OPEN_ENDED,
+        [
+            "Qo'shilgan qiymat solig'i stavkasi soliq bazasiga nisbatan quyidagi "
+            "miqdorda belgilanadi."
+        ],
         table=[("stavka_foiz", 12.0, "QQS stavkasi, foizda")],
     ),
     Article(  # prior redaction — same modda, earlier validity, higher rate
-        "258", "Qo'shilgan qiymat solig'i stavkasi", "56-bob", "qqs",
-        "v2019", "2019-10-01", "2022-12-31",
-        ["Qo'shilgan qiymat solig'i stavkasi soliq bazasiga nisbatan quyidagi "
-         "miqdorda belgilanadi."],
+        "258",
+        "Qo'shilgan qiymat solig'i stavkasi",
+        "56-bob",
+        "qqs",
+        "v2019",
+        "2019-10-01",
+        "2022-12-31",
+        [
+            "Qo'shilgan qiymat solig'i stavkasi soliq bazasiga nisbatan quyidagi "
+            "miqdorda belgilanadi."
+        ],
         table=[("stavka_foiz", 15.0, "QQS stavkasi, foizda")],
         version_note="2019-2022 tahriri",
     ),
     Article(
-        "260", "Nol darajali stavka qo'llaniladigan aylanmalar", "56-bob", "qqs",
-        "v2020", "2020-01-01", OPEN_ENDED,
-        ["Tovarlarni eksport qilish bo'yicha aylanmalar nol darajali stavka "
-         "bo'yicha soliqqa tortiladi."],
+        "260",
+        "Nol darajali stavka qo'llaniladigan aylanmalar",
+        "56-bob",
+        "qqs",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Tovarlarni eksport qilish bo'yicha aylanmalar nol darajali stavka "
+            "bo'yicha soliqqa tortiladi."
+        ],
         table=[("stavka_foiz", 0.0, "nol darajali stavka, foizda")],
     ),
     Article(
-        "263", "Qo'shilgan qiymat solig'idan ozod etilgan aylanmalar", "57-bob",
-        "qqs", "v2021", "2021-01-01", OPEN_ENDED,
-        ["Tibbiy xizmatlar, ta'lim xizmatlari va moliyaviy xizmatlar bo'yicha "
-         "ayrim aylanmalar qo'shilgan qiymat solig'idan ozod etiladi."],
+        "263",
+        "Qo'shilgan qiymat solig'idan ozod etilgan aylanmalar",
+        "57-bob",
+        "qqs",
+        "v2021",
+        "2021-01-01",
+        OPEN_ENDED,
+        [
+            "Tibbiy xizmatlar, ta'lim xizmatlari va moliyaviy xizmatlar bo'yicha "
+            "ayrim aylanmalar qo'shilgan qiymat solig'idan ozod etiladi."
+        ],
     ),
     Article(
-        "266", "Hisobvaraq-faktura", "58-bob", "qqs",
-        "v2021", "2021-01-01", OPEN_ENDED,
-        ["Soliq to'lovchi tovarlarni realizatsiya qilishda elektron "
-         "hisobvaraq-fakturani rasmiylashtirishi shart."],
+        "266",
+        "Hisobvaraq-faktura",
+        "58-bob",
+        "qqs",
+        "v2021",
+        "2021-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq to'lovchi tovarlarni realizatsiya qilishda elektron "
+            "hisobvaraq-fakturani rasmiylashtirishi shart."
+        ],
     ),
     Article(
-        "269", "Soliqni hisobga olish (zachyot)", "58-bob", "qqs",
-        "v2021", "2021-01-01", OPEN_ENDED,
-        ["Soliq to'lovchi olingan tovarlar (xizmatlar) bo'yicha to'langan soliq "
-         "summasini hisobga olish huquqiga ega."],
+        "269",
+        "Soliqni hisobga olish (zachyot)",
+        "58-bob",
+        "qqs",
+        "v2021",
+        "2021-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq to'lovchi olingan tovarlar (xizmatlar) bo'yicha to'langan soliq "
+            "summasini hisobga olish huquqiga ega."
+        ],
     ),
 ]
 
@@ -145,69 +214,136 @@ QQS: list[Article] = [
 # --------------------------------------------------------------------------- #
 ISH_HAQI: list[Article] = [
     Article(
-        "371", "Jismoniy shaxslardan olinadigan daromad solig'i to'lovchilari",
-        "70-bob", "ish_haqi", "v2020", "2020-01-01", OPEN_ENDED,
-        ["Jismoniy shaxslardan olinadigan daromad solig'i to'lovchilari deb "
-         "O'zbekiston Respublikasi rezidentlari va norezidentlari e'tirof "
-         "etiladi."],
+        "371",
+        "Jismoniy shaxslardan olinadigan daromad solig'i to'lovchilari",
+        "70-bob",
+        "ish_haqi",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Jismoniy shaxslardan olinadigan daromad solig'i to'lovchilari deb "
+            "O'zbekiston Respublikasi rezidentlari va norezidentlari e'tirof "
+            "etiladi."
+        ],
     ),
     Article(
-        "373", "Soliq solinadigan daromad", "70-bob", "ish_haqi",
-        "v2020", "2020-01-01", OPEN_ENDED,
-        ["Soliq solinadigan daromad mehnat shartnomasi bo'yicha olingan ish "
-         "haqi va unga tenglashtirilgan to'lovlarni o'z ichiga oladi."],
+        "373",
+        "Soliq solinadigan daromad",
+        "70-bob",
+        "ish_haqi",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq solinadigan daromad mehnat shartnomasi bo'yicha olingan ish "
+            "haqi va unga tenglashtirilgan to'lovlarni o'z ichiga oladi."
+        ],
     ),
     Article(
-        "381", "Daromad solig'i stavkasi", "71-bob", "ish_haqi",
-        "v2019", "2019-01-01", OPEN_ENDED,
-        ["Jismoniy shaxslardan olinadigan daromad solig'i yagona stavka bo'yicha "
-         "hisoblanadi."],
+        "381",
+        "Daromad solig'i stavkasi",
+        "71-bob",
+        "ish_haqi",
+        "v2019",
+        "2019-01-01",
+        OPEN_ENDED,
+        ["Jismoniy shaxslardan olinadigan daromad solig'i yagona stavka bo'yicha hisoblanadi."],
         table=[("stavka_foiz", 12.0, "daromad solig'i yagona stavkasi, foizda")],
     ),
     Article(  # prior redaction — pre-2019 progressive top rate (synthetic)
-        "381", "Daromad solig'i stavkasi", "71-bob", "ish_haqi",
-        "v2018", "2018-01-01", "2018-12-31",
-        ["Jismoniy shaxslardan olinadigan daromad solig'i progressiv shkala "
-         "bo'yicha hisoblanadi; yuqori marja stavkasi quyidagicha."],
+        "381",
+        "Daromad solig'i stavkasi",
+        "71-bob",
+        "ish_haqi",
+        "v2018",
+        "2018-01-01",
+        "2018-12-31",
+        [
+            "Jismoniy shaxslardan olinadigan daromad solig'i progressiv shkala "
+            "bo'yicha hisoblanadi; yuqori marja stavkasi quyidagicha."
+        ],
         table=[("stavka_foiz", 22.5, "yuqori marja stavkasi, foizda")],
         version_note="2018 tahriri",
     ),
     Article(
-        "387", "Daromad solig'i bo'yicha imtiyozlar", "71-bob", "ish_haqi",
-        "v2021", "2021-01-01", OPEN_ENDED,
-        ["Ayrim toifadagi jismoniy shaxslarning daromadlari, shu jumladan "
-         "alohida ijtimoiy to'lovlar, soliqdan ozod etiladi."],
+        "387",
+        "Daromad solig'i bo'yicha imtiyozlar",
+        "71-bob",
+        "ish_haqi",
+        "v2021",
+        "2021-01-01",
+        OPEN_ENDED,
+        [
+            "Ayrim toifadagi jismoniy shaxslarning daromadlari, shu jumladan "
+            "alohida ijtimoiy to'lovlar, soliqdan ozod etiladi."
+        ],
     ),
     Article(
-        "389", "Soliq agentlari tomonidan soliqni ushlab qolish", "71-bob",
-        "ish_haqi", "v2020", "2020-01-01", OPEN_ENDED,
-        ["Soliq agentlari to'lov manbaida soliqni hisoblab chiqaradi, ushlab "
-         "qoladi va byudjetga o'tkazadi."],
+        "389",
+        "Soliq agentlari tomonidan soliqni ushlab qolish",
+        "71-bob",
+        "ish_haqi",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq agentlari to'lov manbaida soliqni hisoblab chiqaradi, ushlab "
+            "qoladi va byudjetga o'tkazadi."
+        ],
     ),
     Article(
-        "390", "Soliqni byudjetga to'lash muddatlari", "71-bob", "ish_haqi",
-        "v2020", "2020-01-01", OPEN_ENDED,
-        ["Soliq agenti ushlab qolingan soliqni daromad to'langan oydan keyingi "
-         "oyning belgilangan sanasidan kechiktirmay byudjetga o'tkazadi."],
+        "390",
+        "Soliqni byudjetga to'lash muddatlari",
+        "71-bob",
+        "ish_haqi",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Soliq agenti ushlab qolingan soliqni daromad to'langan oydan keyingi "
+            "oyning belgilangan sanasidan kechiktirmay byudjetga o'tkazadi."
+        ],
     ),
     Article(
-        "403", "Ijtimoiy soliq to'lovchilari", "72-bob", "ish_haqi",
-        "v2020", "2020-01-01", OPEN_ENDED,
-        ["Ijtimoiy soliq to'lovchilari deb ish beruvchi yuridik shaxslar va "
-         "yakka tartibdagi tadbirkorlar e'tirof etiladi."],
+        "403",
+        "Ijtimoiy soliq to'lovchilari",
+        "72-bob",
+        "ish_haqi",
+        "v2020",
+        "2020-01-01",
+        OPEN_ENDED,
+        [
+            "Ijtimoiy soliq to'lovchilari deb ish beruvchi yuridik shaxslar va "
+            "yakka tartibdagi tadbirkorlar e'tirof etiladi."
+        ],
     ),
     Article(
-        "405", "Ijtimoiy soliq stavkasi", "72-bob", "ish_haqi",
-        "v2023", "2023-01-01", OPEN_ENDED,
-        ["Ijtimoiy soliq ish haqi va unga tenglashtirilgan to'lovlar fondiga "
-         "nisbatan quyidagi stavka bo'yicha hisoblanadi."],
+        "405",
+        "Ijtimoiy soliq stavkasi",
+        "72-bob",
+        "ish_haqi",
+        "v2023",
+        "2023-01-01",
+        OPEN_ENDED,
+        [
+            "Ijtimoiy soliq ish haqi va unga tenglashtirilgan to'lovlar fondiga "
+            "nisbatan quyidagi stavka bo'yicha hisoblanadi."
+        ],
         table=[("stavka_foiz", 12.0, "ijtimoiy soliq stavkasi, foizda")],
     ),
     Article(
-        "408", "Majburiy individual jamg'arib boriladigan badallar", "72-bob",
-        "ish_haqi", "v2022", "2022-01-01", OPEN_ENDED,
-        ["Xodimning jamg'arib boriladigan pensiya hisobvarag'iga badal uning "
-         "soliq solinadigan daromadiga nisbatan hisoblanadi."],
+        "408",
+        "Majburiy individual jamg'arib boriladigan badallar",
+        "72-bob",
+        "ish_haqi",
+        "v2022",
+        "2022-01-01",
+        OPEN_ENDED,
+        [
+            "Xodimning jamg'arib boriladigan pensiya hisobvarag'iga badal uning "
+            "soliq solinadigan daromadiga nisbatan hisoblanadi."
+        ],
         table=[("badal_foiz", 0.1, "majburiy jamg'arma badali, foizda")],
     ),
 ]
