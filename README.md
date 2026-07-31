@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Abdirayimov/agentic-fiscal-rag/actions/workflows/ci.yml"><img src="https://github.com/Abdirayimov/agentic-fiscal-rag/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/retrieval-BGE--M3%20hybrid-5C3EE8" alt="BGE-M3">
   <img src="https://img.shields.io/badge/RL-tabular%20Q--learning-EE4C2C" alt="RL">
