@@ -11,11 +11,24 @@ from __future__ import annotations
 
 import random
 from collections import defaultdict
+from typing import Protocol
 
 from fiscal_rag.orchestration.actions import ALL_ACTIONS, Action
 from fiscal_rag.orchestration.state import State
 
 StateKey = tuple[int, int, int, int, int]
+
+
+class Environment(Protocol):
+    """What :func:`train` and :func:`evaluate` need from an environment.
+
+    Kept structural so training rigs, replay harnesses and the synthetic
+    fixtures in the test suite can all be passed without a shared base class.
+    """
+
+    def reset(self) -> State: ...
+
+    def step(self, action: Action) -> tuple[State | None, float, bool]: ...
 
 
 class QTable:
@@ -66,7 +79,9 @@ class QTable:
         self.epsilon = epsilon
 
 
-def train(env, qtable: QTable, episodes: int, min_epsilon: float = 0.02) -> list[float]:
+def train(
+    env: Environment, qtable: QTable, episodes: int, min_epsilon: float = 0.02
+) -> list[float]:
     """Run ``episodes`` of Q-learning against ``env``. Returns per-episode return.
 
     Epsilon is linearly annealed from its initial value down to ``min_epsilon``
@@ -92,7 +107,7 @@ def train(env, qtable: QTable, episodes: int, min_epsilon: float = 0.02) -> list
     return returns
 
 
-def evaluate(env, qtable: QTable, episodes: int) -> float:
+def evaluate(env: Environment, qtable: QTable, episodes: int) -> float:
     """Mean return of the *greedy* policy (no exploration) over ``episodes``."""
     total = 0.0
     for _ in range(episodes):

@@ -94,9 +94,7 @@ class FiscalAgent:
             else:
                 action = self._policy(state)
                 # Production hard HITL gate (never applied during training).
-                gate_trip = (
-                    signals.confidence < cfg.hard_gate_min_confidence or signals.ambiguous
-                )
+                gate_trip = signals.confidence < cfg.hard_gate_min_confidence or signals.ambiguous
                 if gate_trip and action is not Action.ESCALATE:
                     trace.steps.append("[hard-gate]")
                     action = Action.ESCALATE
@@ -125,6 +123,17 @@ class FiscalAgent:
             elif action is Action.CALCULATE:
                 top = results[0]
                 chosen = formula or _default_formula(top)
+                if chosen is None:
+                    # The policy asked to compute but the retrieved article
+                    # exposes no formula we know how to apply. Hand off rather
+                    # than guessing at a tax calculation.
+                    trace.steps.append("[no-formula]")
+                    trace.escalated = True
+                    trace.answer = (
+                        "Eskalatsiya: topilgan modda uchun hisoblash formulasi "
+                        "aniqlanmadi — javob inson tomonidan ko'rib chiqilishi kerak."
+                    )
+                    return trace
                 spec = REGISTRY[chosen]
                 avail = available_params(top)
                 trace.calculation = calculate(
@@ -154,9 +163,7 @@ class FiscalAgent:
         return trace
 
 
-def _format_answer(
-    results: list[RetrievedChunk], trace: AnswerTrace, as_of: date | None
-) -> str:
+def _format_answer(results: list[RetrievedChunk], trace: AnswerTrace, as_of: date | None) -> str:
     if trace.calculation is not None:
         a = trace.calculation
         return (

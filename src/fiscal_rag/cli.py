@@ -71,9 +71,7 @@ def _cmd_tune(cfg: AppConfig, args: argparse.Namespace) -> None:
         ValExample("ijtimoiy soliq stavkasi", "405", date(2024, 1, 1)),
         ValExample("QQS ro'yxatga olish chegarasi", "250", date(2024, 1, 1)),
     ]
-    best = grid_search(
-        index, validation, k_grid=[3, 5, 8], cutoff_grid=[0.30, 0.40, 0.45, 0.55]
-    )
+    best = grid_search(index, validation, k_grid=[3, 5, 8], cutoff_grid=[0.30, 0.40, 0.45, 0.55])
     print(
         f"best: top_k={best.top_k} cutoff={best.similarity_cutoff} "
         f"recall={best.recall:.2f} ambiguity_rate={best.ambiguity_rate:.2f}"
@@ -102,9 +100,7 @@ def _cmd_train(cfg: AppConfig, args: argparse.Namespace) -> None:
     for conf in (LOW, MED, HIGH):
         for tr in (0, 1):
             for amb in (0, 1):
-                s = State(
-                    confidence=conf, n_relevant=2, tool_ready=tr, ambiguous=amb, steps_left=5
-                )
+                s = State(confidence=conf, n_relevant=2, tool_ready=tr, ambiguous=amb, steps_left=5)
                 action = q.best_action(s).value
                 print(f"  {labels[conf]}        {tr}           {amb}        ->  {action}")
 

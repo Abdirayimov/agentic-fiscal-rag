@@ -25,8 +25,17 @@ from fiscal_rag.schema import Chunk
 from fiscal_rag.storage.embedder import Embedder
 
 _META_COLUMNS = [
-    "chunk_id", "modda", "title", "bob", "domain", "source",
-    "text", "valid_from", "valid_to", "version", "table_params",
+    "chunk_id",
+    "modda",
+    "title",
+    "bob",
+    "domain",
+    "source",
+    "text",
+    "valid_from",
+    "valid_to",
+    "version",
+    "table_params",
 ]
 
 
@@ -34,7 +43,7 @@ _META_COLUMNS = [
 class Index:
     """An in-memory view of the on-disk index."""
 
-    dense: np.ndarray            # (n, dim) float32, unit-norm rows
+    dense: np.ndarray  # (n, dim) float32, unit-norm rows
     sparse: list[dict[str, float]]
     chunks: list[Chunk]
     embedder_name: str
@@ -73,9 +82,7 @@ def build_index(chunks: list[Chunk], embedder: Embedder, index_dir: str | Path) 
         }
         for c in chunks
     ]
-    pd.DataFrame(rows, columns=_META_COLUMNS).to_parquet(
-        index_dir / "meta.parquet", index=False
-    )
+    pd.DataFrame(rows, columns=_META_COLUMNS).to_parquet(index_dir / "meta.parquet", index=False)
 
     (index_dir / "manifest.json").write_text(
         json.dumps(

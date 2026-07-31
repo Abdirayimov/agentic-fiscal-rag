@@ -57,7 +57,5 @@ class Retriever:
         )
         filtered = effective_date_filter(fetched, as_of)
         top = filtered[: self.config.top_k]
-        signals = compute_signals(
-            top, self.config.similarity_cutoff, self.config.ambiguity_margin
-        )
+        signals = compute_signals(top, self.config.similarity_cutoff, self.config.ambiguity_margin)
         return RetrievalResult(results=top, signals=signals)

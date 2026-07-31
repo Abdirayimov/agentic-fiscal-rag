@@ -114,9 +114,9 @@ class BGEM3Embedder:
 
     def encode(self, texts: list[str]) -> EncodeResult:
         self._ensure()
-        out = self._model.encode(  # type: ignore[union-attr]
-            texts, return_dense=True, return_sparse=True, return_colbert_vecs=False
-        )
+        model = self._model
+        assert model is not None  # _ensure() populated it
+        out = model.encode(texts, return_dense=True, return_sparse=True, return_colbert_vecs=False)
         dense = np.asarray(out["dense_vecs"], dtype=np.float32)
         # BGE-M3 dense vectors are already unit-norm, but normalize defensively.
         norms = np.linalg.norm(dense, axis=1, keepdims=True)

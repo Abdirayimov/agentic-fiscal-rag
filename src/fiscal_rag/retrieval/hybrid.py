@@ -36,7 +36,7 @@ def hybrid_search(
     ``dense_score`` is the raw cosine (used downstream as the calibrated
     similarity for confidence/cutoff), ``sparse_score`` the lexical dot.
     """
-    cos = dense @ q_dense                                   # (n,) cosine, rows unit-norm
+    cos = dense @ q_dense  # (n,) cosine, rows unit-norm
     lex = np.array([sparse_dot(q_sparse, d) for d in sparse], dtype=np.float32)
 
     rrf = 1.0 / (rrf_k + _ranks(cos)) + 1.0 / (rrf_k + _ranks(lex))

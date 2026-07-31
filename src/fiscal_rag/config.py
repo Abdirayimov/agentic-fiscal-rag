@@ -63,7 +63,7 @@ class AgentConfig(BaseModel):
     """RL orchestration knobs."""
 
     max_steps: int = 6
-    epsilon: float = 0.3      # initial exploration; annealed during training
+    epsilon: float = 0.3  # initial exploration; annealed during training
     alpha: float = 0.1
     gamma: float = 0.95
     # Production-only hard HITL gate (NOT applied during training).

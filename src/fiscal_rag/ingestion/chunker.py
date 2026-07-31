@@ -19,11 +19,13 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
 from docx import Document
+from docx.document import Document as DocxDocument
 from docx.oxml.ns import qn
 from docx.table import Table
 from docx.text.paragraph import Paragraph
@@ -50,7 +52,12 @@ def _norm(s: str) -> str:
     return " ".join(s.split())
 
 
-def _iter_body(doc: Document):
+def _style_name(p: Paragraph) -> str:
+    """Style name of a paragraph, or "" when the run carries no style."""
+    return p.style.name or "" if p.style is not None else ""
+
+
+def _iter_body(doc: DocxDocument) -> Iterator[tuple[str, Paragraph | Table]]:
     """Yield (kind, obj) for paragraphs and tables in true document order.
 
     python-docx exposes paragraphs and tables separately; we walk the body XML
@@ -65,7 +72,7 @@ def _iter_body(doc: Document):
 
 def _choose_strategy(paragraphs: list[Paragraph]) -> str:
     """Pick the heading-detection strategy this document supports."""
-    if any(_HEADING_STYLE_RE.match(p.style.name or "") for p in paragraphs):
+    if any(_HEADING_STYLE_RE.match(_style_name(p)) for p in paragraphs):
         return "style"
     if any(_ARTICLE_RE.match(p.text) for p in paragraphs):
         return "regex"
@@ -74,7 +81,7 @@ def _choose_strategy(paragraphs: list[Paragraph]) -> str:
 
 def _is_heading(p: Paragraph, strategy: str, prev_blank: bool) -> bool:
     if strategy == "style":
-        return bool(_HEADING_STYLE_RE.match(p.style.name or ""))
+        return bool(_HEADING_STYLE_RE.match(_style_name(p)))
     if strategy == "regex":
         return bool(_ARTICLE_RE.match(p.text))
     # bold + preceding blank line
@@ -89,7 +96,7 @@ def _table_rows(table: Table) -> list[list[str]]:
 def parse_docx(path: str | Path) -> tuple[list[ParsedArticle], str]:
     """Parse one ``.docx`` into articles. Returns ``(articles, strategy_used)``."""
     doc = Document(str(path))
-    paragraphs = [p for kind, p in _iter_body(doc) if kind == "p"]
+    paragraphs = [p for kind, p in _iter_body(doc) if kind == "p" and isinstance(p, Paragraph)]
     strategy = _choose_strategy(paragraphs)
 
     articles: list[ParsedArticle] = []
@@ -106,13 +113,14 @@ def parse_docx(path: str | Path) -> tuple[list[ParsedArticle], str]:
 
     for kind, obj in _iter_body(doc):
         if kind == "tbl":
-            if current is not None:
+            if current is not None and isinstance(obj, Table):
                 current.table_params.update(parse_kv_table(_table_rows(obj)))
             continue
-        p: Paragraph = obj
+        assert isinstance(obj, Paragraph)
+        p = obj
         text = p.text.strip()
         # Skip the level-0 document title.
-        if (p.style.name or "") in {"Title"}:
+        if _style_name(p) in {"Title"}:
             prev_blank = True
             continue
         if _is_heading(p, strategy, prev_blank):
@@ -142,9 +150,7 @@ def load_corpus(docx_dir: str | Path) -> list[Chunk]:
     for docx_path in sorted(docx_dir.glob("*.docx")):
         sidecar_path = docx_path.with_suffix(".meta.json")
         sidecar = (
-            json.loads(sidecar_path.read_text(encoding="utf-8"))
-            if sidecar_path.exists()
-            else {}
+            json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else {}
         )
         sidecar = {_norm(k): v for k, v in sidecar.items()}
         articles, _ = parse_docx(docx_path)

@@ -77,9 +77,7 @@ def check_quality(docx_path: str | Path, golden_path: str | Path) -> QualityRepo
             if got is not None and abs(got - float(value)) < 1e-6:
                 tp_matched += 1
             else:
-                issues.append(
-                    f"{heading!r}: param {key}={value} not recovered (got {got})"
-                )
+                issues.append(f"{heading!r}: param {key}={value} not recovered (got {got})")
 
     return QualityReport(
         source=golden["source"],
