@@ -26,7 +26,7 @@ agent:
   hard_gate_min_confidence: 0.30   # production-only HITL gate, not used in training
   reward:
     correct_answer: 10.0
-    wrong_answer: -30.0            # ~3x the escalation reward and far below it
+    wrong_answer: -30.0            # ~10x the escalation reward and far below it
     correct_escalation: 3.0
     needless_escalation: -2.0
     step_cost: -0.3

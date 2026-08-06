@@ -133,6 +133,7 @@ Retrieval signals: { confidence, n_relevant, ambiguous }   ← observable only
 | **Retrieval** | Dense + sparse fused with **Reciprocal Rank Fusion**; over-fetch then **effective-date post-filter**; emit only the three observable signals. Thresholds are **grid-searched** on a small validation set. | [hybrid.py](src/fiscal_rag/retrieval/hybrid.py), [filters.py](src/fiscal_rag/retrieval/filters.py), [signals.py](src/fiscal_rag/retrieval/signals.py), [tune.py](src/fiscal_rag/retrieval/tune.py) |
 | **Compute** | Each formula is a separate, **test-covered** function in a registry. `CALCULATE` dispatches by name; the policy only fills arguments (rate from the article, base from the user). Every result is an `AuditRecord` bound to the article + version it used. | [registry.py](src/fiscal_rag/compute/registry.py), [audit.py](src/fiscal_rag/audit.py) |
 | **Orchestration** | Observable-only state, four actions, **asymmetric reward** (a wrong answer hurts ~10× an escalation; needless escalation still costs, so the policy can't collapse onto "always escalate"). Tabular Q-learning — inspectable and diffable. Ships a heuristic policy so the agent answers today. | [state.py](src/fiscal_rag/orchestration/state.py), [reward.py](src/fiscal_rag/orchestration/reward.py), [policy.py](src/fiscal_rag/orchestration/policy.py), [simulator.py](src/fiscal_rag/orchestration/simulator.py), [agent.py](src/fiscal_rag/orchestration/agent.py) |
+| **Answering** | There is **no LLM anywhere in this repo — by design**. Answers are assembled from the retrieved article text and the audited compute result by a template; formulas are statically registered, typed Python functions (no `eval()`, no expression parser). The system cannot hallucinate a rate or a law: everything in an answer is traceable to an article version or a registered function. | [agent.py](src/fiscal_rag/orchestration/agent.py), [registry.py](src/fiscal_rag/compute/registry.py) |
 | **Audit + HITL** | Every answer carries a full, reconstructable trace. Two-layer human-in-the-loop: the policy *learns* to escalate (baked into the reward), and on top, production applies a **hard gate** — very low confidence or flagged ambiguity forces a human regardless of what the policy wants. | [audit.py](src/fiscal_rag/audit.py), [agent.py](src/fiscal_rag/orchestration/agent.py) |
 
 ### The policy, trained on the simulator
@@ -165,7 +166,12 @@ python corpus/generate_corpus.py
 fiscal-rag --config configs/default.yaml quality
 fiscal-rag --config configs/default.yaml index
 
-# 2. ask questions (same question, two dates -> two article versions)
+# 2. ask questions (same question, two dates -> two article versions).
+#    NOTE: with configs/default.yaml these two answer with an escalation -
+#    the dependency-free hashing embedder scores retrieval confidence low,
+#    and the policy correctly refuses to answer on low confidence. The two
+#    article versions are still visible in the `retrieved` block. For the
+#    full demo answers shown above, use configs/bge_m3.yaml (2 GB model).
 fiscal-rag --config configs/default.yaml query "QQS stavkasi necha foiz" --as-of 2024-01-01
 fiscal-rag --config configs/default.yaml query "QQS stavkasi necha foiz" --as-of 2021-01-01
 
