@@ -118,9 +118,10 @@ Retrieval signals: { confidence, n_relevant, ambiguous }   ← observable only
               │                                               ▼
    labelled (question → article) pairs            Answer to the user + basis
 
-   Transfer:  train on QQS (VAT) → warm-start the Q-table → low-exploration
-              fine-tune on payroll → diff the cells that changed (they cluster
-              in the `ambiguous` states — the principle is *shown*, not hard-coded)
+   Transfer (planned):  train on QQS (VAT) → warm-start the Q-table →
+              low-exploration fine-tune on payroll → diff the cells that
+              changed. Expected: they cluster in the `ambiguous` states.
+              This experiment has not been run yet — see Status.
 ```
 
 ## The layers
@@ -194,9 +195,11 @@ its place on the two things a static rule cannot do:
 
 1. **Transfer.** Train the policy on a crisp domain (VAT), warm-start the
    Q-table, and **low-exploration fine-tune** on a fuzzier one (payroll). Diff
-   the table: the cells that change cluster in the `ambiguous` states — the
-   system *re-calibrates its escalation threshold per domain*, and you can see
-   exactly where. A hand-tuned constant can't show that.
+   the table: the expectation is that the changed cells cluster in the
+   `ambiguous` states — the system *re-calibrating its escalation threshold
+   per domain*, visibly. A hand-tuned constant can't show that. This is the
+   next-milestone experiment (see Status), not a result the repo already
+   demonstrates.
 2. **Calibrated risk under asymmetry.** The reward encodes that a wrong fiscal
    answer is far more costly than a human review. The policy learns a
    *risk-calibrated* stopping rule, not a magic-number cutoff — and it provably

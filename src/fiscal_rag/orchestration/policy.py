@@ -1,10 +1,12 @@
 """Tabular Q-learning — deliberately inspectable.
 
 The Q-table is a plain dict keyed by the discrete state, so you can diff two
-policies cell-by-cell (which is exactly how the transfer-learning story is
-*shown* rather than asserted: after warm-starting on QQS and fine-tuning on
-ish-haqi, the changed cells cluster in the ``ambiguous`` states). Swap in a DQN
-behind the same interface when the state is made continuous.
+policies cell-by-cell. That is what the planned transfer-learning experiment
+needs: warm-start on QQS, low-exploration fine-tune on ish-haqi, then diff —
+the *expectation* is that the changed cells cluster in the ``ambiguous``
+states, but that run has not been done yet, so it is a prediction and not a
+result. Swap in a DQN behind the same interface when the state is made
+continuous.
 """
 
 from __future__ import annotations
