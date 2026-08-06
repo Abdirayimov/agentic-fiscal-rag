@@ -56,7 +56,8 @@ def _cmd_quality(cfg: AppConfig, args: argparse.Namespace) -> None:
 def _cmd_query(cfg: AppConfig, args: argparse.Namespace) -> None:
     index = load_index(cfg.storage.index_dir)
     retriever = Retriever(index, cfg.retrieval)
-    agent = FiscalAgent(retriever, cfg.agent)
+    qtable = QTable.load(args.qtable) if args.qtable else None
+    agent = FiscalAgent(retriever, cfg.agent, qtable=qtable)
     as_of = date.fromisoformat(args.as_of) if args.as_of else None
     trace = agent.answer(args.question, as_of=as_of, base_amount=args.base, formula=args.formula)
     print(json.dumps(trace.model_dump(mode="json"), ensure_ascii=False, indent=2))
@@ -90,6 +91,9 @@ def _cmd_train(cfg: AppConfig, args: argparse.Namespace) -> None:
         f"episodes={args.episodes}  train return {early:.2f} (early, exploring) "
         f"-> greedy-eval return {greedy:.2f}"
     )
+    if args.save:
+        q.save(args.save)
+        print(f"Q-table saved -> {args.save}  (use `query --qtable {args.save}`)")
 
     # A readable decision table for the first post-retrieval decision state.
     from fiscal_rag.orchestration.state import HIGH, LOW, MED, State
@@ -121,12 +125,14 @@ def main(argv: list[str] | None = None) -> None:
     p_query.add_argument("--as-of", help="effective date, YYYY-MM-DD")
     p_query.add_argument("--base", type=float, help="base amount for a calculation")
     p_query.add_argument("--formula", help="force a specific formula name")
+    p_query.add_argument("--qtable", help="path to a Q-table JSON from `train --save`")
     p_query.set_defaults(func=_cmd_query)
 
     sub.add_parser("tune", help="grid-search retrieval thresholds").set_defaults(func=_cmd_tune)
 
     p_train = sub.add_parser("train", help="train the Q-learning policy on the simulator")
     p_train.add_argument("--episodes", type=int, default=40000)
+    p_train.add_argument("--save", help="write the trained Q-table to this JSON file")
     p_train.add_argument(
         "--target", action="store_true", help="use the harder target-domain profile"
     )

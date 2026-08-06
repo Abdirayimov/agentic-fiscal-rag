@@ -11,9 +11,11 @@ continuous.
 
 from __future__ import annotations
 
+import json
 import random
 from collections import defaultdict
-from typing import Protocol
+from pathlib import Path
+from typing import Protocol, cast
 
 from fiscal_rag.orchestration.actions import ALL_ACTIONS, Action
 from fiscal_rag.orchestration.state import State
@@ -79,6 +81,34 @@ class QTable:
     def set_exploration(self, epsilon: float) -> None:
         """Lower epsilon for low-exploration transfer fine-tuning."""
         self.epsilon = epsilon
+
+    def save(self, path: str | Path) -> None:
+        """Serialise the learned Q-values (plus hyperparameters) to JSON.
+
+        The format is deliberately human-diffable: one ``[state_key, row]``
+        pair per cell, actions by name — `diff` on two saved tables is the
+        transfer-learning inspection the module docstring describes.
+        """
+        payload = {
+            "alpha": self.alpha,
+            "gamma": self.gamma,
+            "epsilon": self.epsilon,
+            "q": [
+                [list(key), {action.value: value for action, value in row.items()}]
+                for key, row in sorted(self.q.items())
+            ],
+        }
+        Path(path).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    @classmethod
+    def load(cls, path: str | Path) -> QTable:
+        """Rebuild a :class:`QTable` from :meth:`save` output, loss-free."""
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        table = cls(alpha=data["alpha"], gamma=data["gamma"], epsilon=data["epsilon"])
+        for raw_key, row in data["q"]:
+            key = cast(StateKey, tuple(int(k) for k in raw_key))
+            table.q[key] = {Action(name): float(value) for name, value in row.items()}
+        return table
 
 
 def train(
